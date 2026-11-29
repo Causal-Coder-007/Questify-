@@ -22,7 +22,9 @@ HTML5, CSS3, Bootstrap 5, Bootstrap Icons, JavaScript, PHP 8+, PHP sessions, MyS
 
 - Parent and child registration/login with password hashing, session ID rotation, role checks, CSRF tokens, and session logout.
 - Parent child profiles, invite codes, task CRUD, timed schedules, overlap checks, task review/feedback, rewards, and child progress reports.
-- Child daily dashboard, quest list and details, countdown timer, activity timeline, badge collection, points, XP, levels, streaks, and reward requests.
+- Child daily dashboard, quest list and details, countdown timer, activity timeline, badge collection, points, XP, levels, streaks, leaderboards, and reward requests.
+- Child leaderboards rank all child profiles across Questify by task points earned in the last 7 days or all time. Weekly scores use a rolling seven-day window.
+- Task difficulty sets the points automatically: Easy awards 10 points, Medium 20, and Hard 30. Parents select the difficulty when creating or editing a quest.
 - Point awards and redemption deductions run inside database transactions and only occur once per reviewed task/request.
 - Responsive layouts with a professional parent interface and colorful child interface. Progress charts show live MySQL values.
 - JSON endpoints are available under `api/` for dashboard/progress and task actions.
@@ -35,7 +37,7 @@ HTML5, CSS3, Bootstrap 5, Bootstrap Icons, JavaScript, PHP 8+, PHP sessions, MyS
 config/       MySQL connection
 includes/     Shared sessions, authorization, helpers, gamification
 parent/       Parent dashboard, profiles, quests, schedule, approvals, rewards, reports
-child/        Child dashboard, quests, schedule, achievements, history, rewards
+child/        Child dashboard, quests, schedule, achievements, leaderboard, history, rewards
 api/          JSON endpoints and action endpoints
 assets/css/   Shared and role/page styles
 assets/js/    Timer, chart support, browser interactions
@@ -48,7 +50,7 @@ No default credentials or sample accounts are seeded. Create a parent account, a
 
 ## XP and streak rules
 
-Verified tasks award configured points and XP equal to at least 5 or the task point value. Levels require 100 XP each. Verified activity days increment the streak once per date; a missed day resets the active streak when the next approval occurs. The profile stores its timezone (default `Asia/Kolkata`), while the current schedule/report date uses the PHP/MySQL server date; set the XAMPP/PHP and MySQL timezone to your local timezone for aligned daily boundaries.
+Verified tasks award the points configured by difficulty (Easy: 10, Medium: 20, Hard: 30) and XP equal to at least 5 or the task point value. Levels require 100 XP each. Verified activity days increment the streak once per date; a missed day resets the active streak when the next approval occurs. The profile stores its timezone (default `Asia/Kolkata`), while the current schedule/report date uses the PHP/MySQL server date; set the XAMPP/PHP and MySQL timezone to your local timezone for aligned daily boundaries.
 
 ## Known limitations
 
